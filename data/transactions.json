@@ -1,0 +1,63 @@
+[
+  {
+    "scenario": "Customer Network Failure",
+    "pos_status": "FAILED",
+    "gateway_status": "FAILED",
+    "customer_claim": "PROCESSING",
+    "customer_evidence": "Not Provided",
+    "duplicate_risk": "Low",
+    "network_condition": "Customer network unavailable",
+    "timeline": [
+      "10:01:10 Payment initiated",
+      "10:01:12 Customer app opened payment page",
+      "10:01:17 Customer network dropped",
+      "10:01:25 Merchant confirmation not received"
+    ]
+  },
+  {
+    "scenario": "POS Network Failure",
+    "pos_status": "FAILED",
+    "gateway_status": "SUCCESS",
+    "customer_claim": "SUCCESS_SCREENSHOT",
+    "customer_evidence": "Screenshot expected",
+    "duplicate_risk": "Low",
+    "network_condition": "POS network unstable",
+    "timeline": [
+      "10:01:10 Payment initiated",
+      "10:01:12 Customer completed payment",
+      "10:01:18 POS network timeout",
+      "10:01:22 Gateway settlement success"
+    ]
+  },
+  {
+    "scenario": "Gateway Delay",
+    "pos_status": "TIMEOUT",
+    "gateway_status": "PENDING",
+    "customer_claim": "SUCCESS",
+    "customer_evidence": "Optional",
+    "duplicate_risk": "Medium",
+    "network_condition": "Gateway confirmation delayed",
+    "timeline": [
+      "10:01:10 Payment initiated",
+      "10:01:12 Customer completed payment",
+      "10:01:18 POS network timeout",
+      "10:01:22 Gateway confirmation pending"
+    ]
+  },
+  {
+    "scenario": "Zombie Transaction",
+    "pos_status": "FAILED",
+    "gateway_status": "SUCCESS",
+    "customer_claim": "SUCCESS",
+    "customer_evidence": "Optional",
+    "duplicate_risk": "High",
+    "network_condition": "Intermittent network recovery",
+    "duplicate_payment": true,
+    "timeline": [
+      "10:01:10 Payment initiated",
+      "10:01:12 Customer completed payment",
+      "10:01:18 POS marked failed",
+      "10:01:40 Gateway later marked success"
+    ]
+  }
+]
